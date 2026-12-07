@@ -18,11 +18,12 @@
    COLOUR lilac ground, white notebook with blue rules and a pink margin, crayon letters, purple main, pink accent; night violet in dark.
    TYPE Rubik for titles and buttons, Varela Round for notebook letters.
    LAYOUT top bar with tabs; one screen at a time: coach row, notebook, keyboard. Stacks naturally on narrow windows. */
-:root{color-scheme:light dark;
---bg:light-dark(#efe6ff,#1b1538);--bg2:light-dark(#e2d3ff,#271e4f);--card:light-dark(#fff,#2e255b);
---ink:light-dark(#2a1f4a,#f3efff);--soft:light-dark(#6b5f8a,#bdb3e0);--line:light-dark(#2a1f4a1f,#ffffff22);
+:root{color-scheme:light;
+--bg:#efe6ff;--bg2:#e2d3ff;--card:#fff;
+--ink:#2a1f4a;--soft:#6b5f8a;--line:#2a1f4a1f;
 --main:#6c3cf0;--acc:#ff4d8d;--ok:#14a44d;--gold:#ffb703;--fs:60px;--kw:min(60px,calc((100vw - 48px)/11.6))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1538;--bg2:#271e4f;--card:#2e255b;--ink:#f3efff;--soft:#bdb3e0;--line:#ffffff22}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1538;--bg2:#271e4f;--card:#2e255b;--ink:#f3efff;--soft:#bdb3e0;--line:#ffffff22}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:18px/1.6 "Varela Round",Rubik,system-ui,sans-serif;overflow-x:clip;user-select:none}
