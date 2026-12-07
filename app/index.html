@@ -29,6 +29,9 @@ button.main{background:var(--main);color:#fff;box-shadow:0 4px 0 #4720b8}
 button.go{background:var(--ok);color:#fff;box-shadow:0 4px 0 #0c7234}
 button.pink{background:var(--acc);color:#fff;box-shadow:0 4px 0 #c42a63}
 .icon{width:48px;padding:0;border-radius:50%}
+.mute{min-width:110px}.mute.off{background:#ffe1e8;color:#9b1840}
+.say{align-self:center;margin-bottom:22px;background:var(--acc);color:#fff;box-shadow:0 4px 0 #c42a63}
+.vstat{background:var(--bg);border-radius:14px;padding:8px 12px;font-size:15px;line-height:1.5}
 /* top bar */
 .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);padding:8px max(16px,2vw);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:8px}
@@ -157,7 +160,7 @@ h2.sec{font-size:26px;margin:22px 0 8px}
   </nav>
   <div class="ends">
     <div class="pill" id="pill"></div>
-    <button class="icon" id="sndBtn" aria-label="צלילים"></button>
+    <button id="sndBtn" class="mute"></button>
     <button class="icon" id="setBtn" aria-label="הגדרות להורים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
   </div>
 </header>
@@ -165,7 +168,7 @@ h2.sec{font-size:26px;margin:22px 0 8px}
 <main>
   <section class="screen" id="s-write">
     <div class="banner" id="banner" hidden>לַהוֹרִים: כִּתְבוּ אֶת הַשֵּׁם שֶׁל הַיַּלְדָּה, כְּדֵי שֶׁעִפְרוֹנִית תַּכִּיר אוֹתָהּ. <button class="main" id="bannerBtn">לַהַגְדָּרוֹת</button></div>
-    <div class="coach"><div class="mascot bob" id="cmW"></div><div class="bubble" id="cbW"></div></div>
+    <div class="coach"><div class="mascot bob" id="cmW"></div><div class="bubble" id="cbW"></div><button class="icon say" data-say="W" aria-label="להקריא את ההוראה"></button></div>
     <div class="tools">
       <button class="pink" id="wRead"></button>
       <button class="main" id="wIdea"></button>
@@ -185,7 +188,7 @@ h2.sec{font-size:26px;margin:22px 0 8px}
     <div class="game">
       <div class="card" id="gCard"></div>
       <div>
-        <div class="coach"><div class="mascot bob" id="cmG"></div><div class="bubble" id="cbG"></div></div>
+        <div class="coach"><div class="mascot bob" id="cmG"></div><div class="bubble" id="cbG"></div><button class="icon say" data-say="G" aria-label="להקריא את ההוראה"></button></div>
         <div class="paper" id="paperG" style="min-height:150px"></div>
       </div>
     </div>
@@ -193,7 +196,7 @@ h2.sec{font-size:26px;margin:22px 0 8px}
   </section>
 
   <section class="screen" id="s-ideas" hidden>
-    <div class="coach"><div class="mascot bob" id="cmI"></div><div class="bubble" id="cbI"></div></div>
+    <div class="coach"><div class="mascot bob" id="cmI"></div><div class="bubble" id="cbI"></div><button class="icon say" data-say="I" aria-label="להקריא את ההוראה"></button></div>
     <div class="tools">
       <button class="main" id="iNext"></button>
       <button class="pink" id="iRead"></button>
@@ -224,7 +227,10 @@ h2.sec{font-size:26px;margin:22px 0 8px}
   <label for="nm">שֵׁם הַיַּלְדָּה</label>
   <input type="text" id="nm" maxlength="20" placeholder="למשל: נועה">
   <label class="chk"><input type="checkbox" id="say"> לְהַקְרִיא כָּל אוֹת שֶׁמַּקְלִידִים</label>
-  <label class="chk"><input type="checkbox" id="snd"> צְלִילִים וְקוֹל</label>
+  <label class="chk"><input type="checkbox" id="snd"> קוֹל וּצְלִילִים (כִּבּוּי = שֶׁקֶט מֻחְלָט)</label>
+  <label class="chk"><input type="checkbox" id="sfx"> צְלִילֵי מִשְׂחָק (צְלִיל לְכָל מַקָּשׁ, צְלִילֵי הַצְלָחָה)</label>
+  <label class="chk" id="onlineRow" hidden><input type="checkbox" id="online"> קוֹל טִבְעִי מֵהָאִינְטֶרְנֶט (מוּמְלָץ)</label>
+  <div class="vstat" id="vStat"></div>
   <label for="vSel">קוֹל</label>
   <select id="vSel"></select>
   <label for="vRate">מְהִירוּת דִּבּוּר</label>
@@ -259,7 +265,7 @@ const nf=s=>s.replace(/[ךםןףץ]/g,c=>FIN[c]);
 const isL=c=>/[א-ת]/.test(c);
 
 /* ---------- saved state ---------- */
-let S={name:'',say:true,sound:true,stars:0,letters:0,stickers:0,found:[],pages:[],draft:'',fs:60,tab:'write',rate:.9,pitch:1.25,voice:''};
+let S={name:'',say:true,sound:true,stars:0,letters:0,stickers:0,found:[],pages:[],draft:'',fs:60,tab:'write',rate:.9,pitch:1.25,voice:'',sfx:true,online:true};
 try{const v=JSON.parse(localStorage.getItem('machberet-v1'));if(v)S=Object.assign(S,v)}catch(e){}
 const save=()=>{try{localStorage.setItem('machberet-v1',JSON.stringify(S))}catch(e){}};
 
@@ -295,7 +301,7 @@ const isWord=w=>DICT.has(nf(w))||(!!S.name&&nf(w)===nf(S.name.replace(/\s/g,''))
 
 /* ---------- sound and voice ---------- */
 let AC=null;
-function tone(f,d,type='triangle',vol=.12,delay=0){if(!S.sound)return;try{
+function tone(f,d,type='triangle',vol=.12,delay=0){if(!S.sound||!S.sfx)return;try{
  AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
  const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);
@@ -306,9 +312,28 @@ const sfx={note:c=>tone(PENTA[c.charCodeAt(0)%PENTA.length],.22,'sine',.1),tap:(
  win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,'triangle',.12,i*.11))};
 let VOICES=[];
 const vscore=v=>(/premium|enhanced|neural|natural|online/i.test(v.name)?10:0)+(v.localService?1:0);
-function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^he|^iw/i.test(v.lang)).sort((a,b)=>vscore(b)-vscore(a))}catch(e){VOICES=[]}fillVoices()}
-function speak(text,force){if(!S.sound&&!force)return;try{speechSynthesis.cancel();if(!text)return;const u=new SpeechSynthesisUtterance(text);u.lang='he-IL';
- const v=VOICES.find(x=>x.name===S.voice)||VOICES[0];if(v)u.voice=v;u.rate=S.rate;u.pitch=S.pitch;speechSynthesis.speak(u)}catch(e){}}
+function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^he|^iw/i.test(v.lang)).sort((a,b)=>vscore(b)-vscore(a))}catch(e){VOICES=[]}fillVoices();voiceStatus()}
+/* voice: in the installed app a natural online voice comes through window.machberet;
+   otherwise (or offline) a Hebrew voice of the browser / Windows; otherwise a clear message */
+const BR=window.machberet||null;
+let spkId=0,curAudio=null,lastNoVoice=0;
+function stopSpeak(){spkId++;try{speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}}
+function speak(text,force){if(!S.sound&&!force)return;stopSpeak();if(!text||!String(text).trim())return;const id=spkId;
+ if(BR&&S.online){BR.tts(String(text)).then(parts=>{if(id!==spkId)return;if(parts&&parts.length)playParts(parts,id);else local(text,force)}).catch(()=>{if(id===spkId)local(text,force)});return}
+ local(text,force)}
+function playParts(parts,id){let i=0;const pr=Math.min(1.35,Math.max(.8,(.85+(S.pitch-.8)*.4)*(S.rate/.9)));
+ const nx=()=>{if(id!==spkId||i>=parts.length){curAudio=null;return}const a=new Audio('data:audio/mpeg;base64,'+parts[i++]);
+  try{a.preservesPitch=false}catch(e){}a.playbackRate=pr;curAudio=a;a.onended=nx;a.play().catch(()=>{})};nx()}
+function local(text,force){const v=VOICES.find(x=>x.name===S.voice)||VOICES[0];
+ if(!v){if(force)noVoice();return}
+ try{const u=new SpeechSynthesisUtterance(text);u.lang=v.lang||'he-IL';u.voice=v;u.rate=S.rate;u.pitch=S.pitch;speechSynthesis.speak(u)}catch(e){}}
+function noVoice(){if(Date.now()-lastNoVoice<4000)return;lastNoVoice=Date.now();
+ const k=({write:'W',words:'G',ideas:'I'})[screen];if(k)coach(k,'אוֹי, אֵין לִי קוֹל בְּעִבְרִית בַּמַּחְשֵׁב הַזֶּה. אַבָּא, תִּפְתַּח אֶת הַהַגְדָּרוֹת (גַּלְגַּל הַשִּׁנַּיִם)','hmm','bad');
+ toast(BR?'אין חיבור לאינטרנט וגם אין קול עברי של Windows. ההסבר בהגדרות':'בדפדפן הזה אין קול בעברית. ההסבר בהגדרות')}
+function voiceStatus(){const el=$('vStat');if(!el)return;const v=VOICES.find(x=>x.name===S.voice)||VOICES[0];
+ el.textContent=(BR&&S.online?'הקול: קול נשי טבעי מהאינטרנט (צריך חיבור לאינטרנט; הטקסט נשלח לשירות ההקראה של Google). ':'')
+  +(v?'קול עברי במחשב: '+v.name+'.':(BR?'אין קול עברי של Windows, אז בלי אינטרנט לא יהיה קול. כדי להוסיף: הגדרות Windows ← זמן ושפה ← דיבור ← הוספת קולות ← עברית.'
+   :'לא נמצא קול בעברית בדפדפן הזה. הכי טוב: להתקין את האפליקציה למחשב, או לפתוח את הדף בדפדפן Microsoft Edge (יש בו קולות עבריים טבעיים).'))}
 
 /* ---------- art ---------- */
 function pencil(mood='happy'){
@@ -338,7 +363,7 @@ $('toastB').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('toast').classList.rem
 function confetti(){if(still)return;const box=$('confetti'),cs=['#ff4d8d','#6c3cf0','#ffb703','#14a44d','#2f6bff'];
  box.innerHTML=[...Array(50)].map(()=>`<i style="left:${rand(100)}%;background:${cs[rand(5)]};animation-duration:${1.6+Math.random()*1.4}s;animation-delay:${Math.random()*.4}s"></i>`).join('');
  setTimeout(()=>box.innerHTML='',3400)}
-function header(){$('pill').innerHTML=STAR+S.stars;$('sndBtn').innerHTML=S.sound?I.spk:I.mute;$('topMascot').innerHTML=pencil();
+function header(){$('pill').innerHTML=STAR+S.stars;$('sndBtn').innerHTML=S.sound?I.spk+'קוֹל':I.mute+'שֶׁקֶט';$('sndBtn').classList.toggle('off',!S.sound);$('sndBtn').setAttribute('aria-label',S.sound?'להשתיק':'להפעיל קול');$('topMascot').innerHTML=pencil();
  $('ttl').textContent=S.name?'הַמַּחְבֶּרֶת שֶׁל '+S.name:'הַמַּחְבֶּרֶת שֶׁלִּי';$('banner').hidden=!!S.name}
 function star(n){S.stars+=n;save();header();const p=$('pill');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}
 function coach(k,text,mood='happy',cls=''){const m=$('cm'+k),b=$('cb'+k);m.innerHTML=pencil(mood);m.classList.remove('jump');
@@ -394,8 +419,8 @@ let idea=0;
 const edW=Ed($('paperW'),{hint:'הַקְלִידִי כָּאן...',word:w=>wordFound('W',w),
  ghost:g=>{star(1);coach('W','כָּל הַכָּבוֹד! כָּתַבְתְּ: '+g,'cheer','good');sfx.good();setTimeout(()=>speak(g),150)},
  change:()=>{S.draft=edW.text;save()}});
-$('wRead').innerHTML=I.spk+'קִרְאִי לִי';$('wIdea').innerHTML=I.bulb+'רַעְיוֹן';$('wSave').innerHTML=I.book+'לַסֵּפֶר שֶׁלִּי';$('wNew').innerHTML=I.page+'דַּף חָדָשׁ';
-$('wRead').onclick=()=>{if(!edW.text.trim()){coach('W','עוֹד לֹא כָּתַבְתְּ כְּלוּם. נַסִּי לְהַקְלִיד!','hmm');return}coach('W','אֲנִי קוֹרֵאת מָה שֶׁכָּתַבְתְּ...','cheer');speak(edW.text,true)};
+$('wRead').innerHTML=I.spk+'מָה כָּתַבְתִּי?';$('wIdea').innerHTML=I.bulb+'רַעְיוֹן';$('wSave').innerHTML=I.book+'לַסֵּפֶר שֶׁלִּי';$('wNew').innerHTML=I.page+'דַּף חָדָשׁ';
+$('wRead').onclick=()=>{if(!edW.text.trim()){coach('W','עוֹד לֹא כָּתַבְתְּ כְּלוּם. נַסִּי לְהַקְלִיד!','hmm');return}coach('W','כָּתַבְתְּ...','cheer');speak(edW.text,true)};
 $('wIdea').onclick=()=>{sfx.tap();idea=(idea+1)%IDEAS.length;let[t,g]=IDEAS[idea];
  if(g==='@'){if(!S.name){idea=(idea+1)%IDEAS.length;[t,g]=IDEAS[idea]}else g=S.name.replace(/\s/g,'')}
  coach('W',t,'happy');speak(t);if(g)edW.setGhost(g)};
@@ -438,7 +463,7 @@ document.querySelectorAll('#levels button').forEach(b=>b.onclick=()=>{sfx.tap();
 let P=0;
 const edI=Ed($('paperI'),{word:w=>wordFound('I',w),
  ghost:()=>{star(1);sfx.good();coach('I','מְעֻלֶּה! אֶפְשָׁר לְהוֹסִיף עוֹד, אוֹ לִשְׁמֹר בַּסֵּפֶר','cheer','good');setTimeout(()=>speak(edI.pre+' '+edI.text),150)}});
-$('iNext').innerHTML=I.bulb+'רַעְיוֹן אַחֵר';$('iRead').innerHTML=I.spk+'קִרְאִי לִי';$('iSave').innerHTML=I.book+'לַסֵּפֶר שֶׁלִּי';$('iClear').innerHTML=I.page+'מִתְחִילִים מֵחָדָשׁ';
+$('iNext').innerHTML=I.bulb+'רַעְיוֹן אַחֵר';$('iRead').innerHTML=I.spk+'מָה כָּתַבְתִּי?';$('iSave').innerHTML=I.book+'לַסֵּפֶר שֶׁלִּי';$('iClear').innerHTML=I.page+'מִתְחִילִים מֵחָדָשׁ';
 function showPrompt(){const[s,bank]=PROMPTS[P];edI.pre=s;edI.clear();
  $('bank').innerHTML=bank.length?'<span>מִלִּים שֶׁיְּכוֹלוֹת לַעֲזוֹר:</span>'+bank.map(([w,e])=>`<button data-w="${w}"><b>${e}</b>${w}</button>`).join('')
   :'<span>כִּתְבִי אֶת הַשֵּׁם שֶׁלָּהּ. אִם צָרִיךְ, בַּקְּשִׁי עֶזְרָה מֵאַבָּא.</span>';
@@ -446,7 +471,7 @@ function showPrompt(){const[s,bank]=PROMPTS[P];edI.pre=s;edI.clear();
 $('bank').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=b.dataset.w;speak(w);edI.setGhost(plain(w));
  coach('I','יוֹפִי! הָאוֹתִיּוֹת הָאֲפֹרוֹת מַרְאוֹת לָךְ אֵיךְ כּוֹתְבִים '+w,'happy')};
 $('iNext').onclick=()=>{sfx.tap();P=(P+1)%PROMPTS.length;showPrompt()};
-$('iRead').onclick=()=>{coach('I','אֲנִי קוֹרֵאת...','cheer');speak(edI.pre+' '+edI.text,true)};
+$('iRead').onclick=()=>{coach('I','כָּתַבְתְּ...','cheer');speak(edI.pre+' '+edI.text,true)};
 $('iClear').onclick=()=>{sfx.tap();edI.clear()};
 $('iSave').onclick=()=>{if(!edI.text.trim()){coach('I','קֹדֶם מַשְׁלִימִים אֶת הַמִּשְׁפָּט','hmm');return}
  S.pages.unshift({d:today(),t:edI.pre+' '+edI.text});star(2);sfx.win();confetti();coach('I','אֵיזֶה מִשְׁפָּט יָפֶה! שָׁמַרְתִּי אוֹתוֹ בַּסֵּפֶר','cheer','good');speak('אֵיזֶה מִשְׁפָּט יָפֶה!');
@@ -472,7 +497,7 @@ function fitClock(){const f=document.querySelector('#s-clock iframe');if(f)f.sty
 function tab(n){screen=n;S.tab=n;save();
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('cur',b.dataset.tab===n));
  ['write','words','ideas','clock','book'].forEach(x=>$('s-'+x).hidden=x!==n);
- try{speechSynthesis.cancel()}catch(e){}
+ stopSpeak();
  if(n==='clock'&&!clockLoaded){clockLoaded=true;$('s-clock').innerHTML='<iframe src="clock.html" title="לומדים שעון"></iframe>'}
  if(n==='clock')fitClock();if(n==='book')drawBook();
  const c=cur();if(c)c.render();else glow(null);scrollTo(0,0)}
@@ -500,7 +525,7 @@ function fillVoices(){const sel=$('vSel');if(!sel)return;
  if(!VOICES.length){sel.innerHTML='<option>הקול הרגיל של המחשב</option>';sel.disabled=true;return}
  sel.disabled=false;const curV=(VOICES.find(x=>x.name===S.voice)||VOICES[0]).name;
  sel.innerHTML=VOICES.map(v=>`<option value="${esc(v.name)}"${v.name===curV?' selected':''}>${esc(v.name)}${vscore(v)>=10?' ★':''}</option>`).join('')}
-function openSet(){$('nm').value=S.name;$('say').checked=S.say;$('snd').checked=S.sound;$('vRate').value=S.rate;$('vPitch').value=S.pitch;
+function openSet(){$('nm').value=S.name;$('say').checked=S.say;$('snd').checked=S.sound;$('sfx').checked=S.sfx;$('online').checked=S.online;$('onlineRow').hidden=!BR;voiceStatus();$('vRate').value=S.rate;$('vPitch').value=S.pitch;
  $('rsBox').innerHTML='<button id="rs">לְהַתְחִיל הַכֹּל מֵחָדָשׁ</button>';$('rs').onclick=askReset;fillVoices();$('ov').hidden=false;$('nm').focus()}
 function askReset(){$('rsBox').innerHTML='לִמְחֹק כּוֹכָבִים, מַדְבֵּקוֹת וְדַפִּים? <div class="row"><button class="pink" id="rsY">כֵּן, לִמְחֹק</button><button id="rsN">לֹא</button></div>';
  $('rsY').onclick=()=>{Object.assign(S,{stars:0,letters:0,stickers:0,found:[],pages:[],draft:''});save();edW.clear();header();openSet();toast('הַכֹּל הִתְחִיל מֵחָדָשׁ')};$('rsN').onclick=openSet}
@@ -508,12 +533,13 @@ function closeSet(){S.name=$('nm').value.trim();save();$('ov').hidden=true;heade
 $('setBtn').onclick=openSet;$('bannerBtn').onclick=openSet;$('ovClose').onclick=closeSet;
 $('ov').onclick=e=>{if(e.target===$('ov'))closeSet()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ovOpen())closeSet()});
-$('say').onchange=e=>{S.say=e.target.checked;save()};$('snd').onchange=e=>{S.sound=e.target.checked;save();header()};
+$('say').onchange=e=>{S.say=e.target.checked;save()};$('snd').onchange=e=>{S.sound=e.target.checked;save();header();if(!S.sound)stopSpeak()};$('sfx').onchange=e=>{S.sfx=e.target.checked;save()};$('online').onchange=e=>{S.online=e.target.checked;save();voiceStatus()};
 $('vRate').oninput=e=>{S.rate=+e.target.value;save()};$('vPitch').oninput=e=>{S.pitch=+e.target.value;save()};
 $('vSel').onchange=e=>{S.voice=e.target.value;save()};
 $('vTest').onclick=()=>speak(hello()+' אֲנִי עִפְרוֹנִית. בּוֹאִי נִכְתֹּב בְּיַחַד!',true);
-$('sndBtn').onclick=()=>{S.sound=!S.sound;save();header();if(S.sound)sfx.tap();else try{speechSynthesis.cancel()}catch(e){}};
+$('sndBtn').onclick=()=>{S.sound=!S.sound;save();header();if(S.sound)sfx.tap();else stopSpeak()};
 
+document.querySelectorAll('.say').forEach(b=>{b.innerHTML=I.spk;b.onclick=()=>speak($('cb'+b.dataset.say).textContent,true)});
 /* ---------- start ---------- */
 try{loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}
 header();sizes();
