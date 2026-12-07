@@ -13,7 +13,7 @@
 
 ## לבנות מחדש
 
-כל תג חדש בפורמט `v1.0.1` שנדחף למאגר בונה אוטומטית קובץ התקנה חדש ומצרף אותו ל-Release (ראו `.github/workflows/build.yml`). אפשר גם להריץ את הבנייה ידנית מלשונית **Actions** ← **Build installer** ← **Run workflow**, ולהוריד את הקובץ מתחתית עמוד הריצה.
+כל דחיפה ל-main בונה אוטומטית קובץ התקנה חדש ומפרסם אותו ב-Release לפי הגרסה שב-package.json (ראו `.github/workflows/build.yml`). אפשר גם להריץ את הבנייה ידנית מלשונית **Actions** ← **Build installer** ← **Run workflow**, ולהוריד את הקובץ מתחתית עמוד הריצה.
 
 לבנייה במחשב Windows:
 

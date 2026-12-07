@@ -2,7 +2,7 @@ name: Build installer
 
 on:
   push:
-    tags: ['v*']
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -19,12 +19,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run dist:win
+      - name: Read version
+        id: ver
+        shell: bash
+        run: echo "v=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: HaMachberet-Windows-Installer
           path: dist/*.exe
-      - name: Attach to GitHub release
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.ver.outputs.v }}
+          name: המחברת שלי ${{ steps.ver.outputs.v }}
+          body: "להורדה: הקובץ HaMachberet-Setup-${{ steps.ver.outputs.v }}.exe למטה. אם Windows מזהיר - More info ואז Run anyway."
           files: dist/*.exe
+          make_latest: true
