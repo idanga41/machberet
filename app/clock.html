@@ -204,7 +204,7 @@ main{max-width:620px;margin:0 auto;padding:calc(var(--st) + 76px) 16px calc(var(
 <div class="toast" id="toast"></div>
 
 <script>
-{
+(function(){
 const NAMES=['שְׁתֵּים עֶשְׂרֵה','אַחַת','שְׁתַּיִם','שָׁלוֹשׁ','אַרְבַּע','חָמֵשׁ','שֵׁשׁ','שֶׁבַע','שְׁמוֹנֶה','תֵּשַׁע','עֶשֶׂר','אַחַת עֶשְׂרֵה'];
 const TO={0:'לִשְׁתֵּים עֶשְׂרֵה',2:'לִשְׁתַּיִם',8:'לִשְׁמוֹנֶה'};
 const hr=t=>Math.floor(t/60)%12;
@@ -506,7 +506,7 @@ $('vTest').onclick=()=>{const was=S.sound;S.sound=true;speak('שָׁלוֹם! א
 fillVoices();
 
 header();tab('map');
-}
+})();
 </script>
 </body>
 </html>
