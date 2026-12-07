@@ -1,7 +1,7 @@
 {
   "name": "machberet",
   "productName": "HaMachberet",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Hebrew writing, words, stories and clock-learning app for young children",
   "main": "main.js",
   "author": "HaMachberet",

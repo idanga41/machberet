@@ -6,13 +6,14 @@
 <title>לומדים שעון</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffe98a,#17203f);--bg2:light-dark(#fff6c9,#212c55);--card:light-dark(#ffffff,#2a3666);
---ink:light-dark(#2b2140,#f4f1ff);--soft:light-dark(#6a5d80,#c3bce0);
+:root{color-scheme:light;
+--bg:#ffe98a;--bg2:#fff6c9;--card:#ffffff;
+--ink:#2b2140;--soft:#6a5d80;
 --rim:#ff5a4e;--face:#fffdf6;--hour:#2f6bff;--min:#ef2d4f;--ok:#1fa45b;--gold:#ffb800;
---line:light-dark(#2b214022,#ffffff22);--path:light-dark(#ffffff,#3a4680);
+--line:#2b214022;--path:#ffffff;
 --st:0px;--sb:0px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17203f;--bg2:#212c55;--card:#2a3666;--ink:#f4f1ff;--soft:#c3bce0;--line:#ffffff22;--path:#3a4680}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17203f;--bg2:#212c55;--card:#2a3666;--ink:#f4f1ff;--soft:#c3bce0;--line:#ffffff22;--path:#3a4680}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:18px/1.65 "Varela Round",Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none}
