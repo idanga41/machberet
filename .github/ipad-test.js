@@ -10,4 +10,9 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
  console.log('script compile:',JSON.stringify(syn));
  const bb=await (await p.$('.k[data-k="א"]')).boundingBox();await p.touchscreen.tap(bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(300);
  console.log('paper after tap:',JSON.stringify(await p.textContent('#paperW')),'bubble:',JSON.stringify(await p.textContent('#cbW')));
+ for(const k of ['מ','א',' ']){const e=await p.$(`.k[data-k="${k}"]`);const r=await e.boundingBox();await p.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);await p.waitForTimeout(200)}
+ console.log('after more taps:',JSON.stringify(await p.textContent('#paperW')));
+ await p.click('[data-tab=words]');console.log('words tab open:',await p.evaluate(()=>!document.getElementById('s-words').hidden));
+ await p.click('[data-tab=clock]');await p.waitForTimeout(1500);const f=p.frames().find(x=>x.url().endsWith('clock.html'));
+ await f.click('#startBtn');await p.waitForTimeout(500);console.log('clock lesson open:',await f.evaluate(()=>!document.getElementById('ov').hidden));
  console.log(log.join('\n')||'(no console output)');await b.close();srv.close()})().catch(e=>{console.log('TEST CRASH',e);process.exit(1)});
