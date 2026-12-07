@@ -2,7 +2,7 @@ const {webkit,devices}=require('playwright');const http=require('http'),fs=requi
 const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);const f=path.join('app',u==='/'?'index.html':u);
  fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.woff2':'font/woff2'}[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(8123);
 (async()=>{const b=await webkit.launch();console.log('WebKit version',b.version());
- const ctx=await b.newContext({...devices['iPad (gen 7)']});const p=await ctx.newPage();const log=[];
+ const ctx=await b.newContext({...devices['iPad (gen 7)'],hasTouch:true});const p=await ctx.newPage();const log=[];
  p.on('pageerror',e=>log.push('PAGEERROR '+e.message));p.on('console',m=>log.push('console.'+m.type()+' '+m.text()));
  await p.goto('http://localhost:8123/');await p.waitForTimeout(1200);
  // compile each inline script separately to get the exact syntax error
