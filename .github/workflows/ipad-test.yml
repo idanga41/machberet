@@ -1,0 +1,17 @@
+name: iPad Safari test (temporary)
+on:
+  push:
+    branches: [diag-ipad]
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.56.1 && npx playwright install webkit
+      - name: Tap test on WebKit (iPad)
+        run: node .github/ipad-test.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: '*.png' }
