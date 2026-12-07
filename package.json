@@ -19,7 +19,7 @@
   "build": {
     "appId": "app.machberet.kids",
     "productName": "HaMachberet",
-    "files": ["main.js", "preload.js", "app/**/*", "build/icon.png"],
+    "files": ["main.js", "preload.js", "app/**/*", "!app/sw.js", "!app/manifest.webmanifest", "build/icon.png"],
     "directories": { "buildResources": "build", "output": "dist" },
     "win": { "target": "nsis", "icon": "build/icon.png", "artifactName": "HaMachberet-Setup-${version}.exe" },
     "nsis": {
