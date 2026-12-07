@@ -260,7 +260,7 @@ h2.sec{font-size:26px;margin:22px 0 8px}
 <div class="toast" id="toast"><span id="toastT"></span><button id="toastB" hidden>בִּטּוּל</button></div>
 
 <script>
-{
+(function(){
 const $=id=>document.getElementById(id);
 const rand=n=>Math.floor(Math.random()*n);
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
@@ -556,7 +556,7 @@ edW.text=S.draft||'';
 coach('W',hello()+' אֲנִי עִפְרוֹנִית. כִּתְבִי מָה שֶׁבָּא לָךְ, וַאֲנִי אֶקְרָא אוֹתוֹ בְּקוֹל!','happy');
 startRound('short');showPrompt();
 tab(['write','words','ideas','clock','book'].includes(S.tab)?S.tab:'write');
-}
+})();
 </script>
 </body>
 </html>
