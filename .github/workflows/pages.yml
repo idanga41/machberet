@@ -1,6 +1,6 @@
 name: Publish for iPad (GitHub Pages)
 
-# Publishes app/ to https://idanga41.github.io/machberet/ on every change
+# Publishes app/ to https://idanga41.github.io/machberet/ on every change (open it in Safari on the iPad, then Share > Add to Home Screen)
 on:
   push:
     branches: [main]
