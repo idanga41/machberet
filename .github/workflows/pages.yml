@@ -1,7 +1,10 @@
 name: Publish for iPad (GitHub Pages)
 
-# Runs once GitHub Pages is turned on: Settings > Pages > Source: GitHub Actions
+# Publishes app/ to https://idanga41.github.io/machberet/ on every change
 on:
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
