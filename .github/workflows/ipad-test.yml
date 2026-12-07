@@ -4,14 +4,15 @@ on:
     branches: [diag-ipad]
 jobs:
   test:
-    runs-on: macos-latest
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        pw: ['1.26.1', '1.28.1']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: npm i --no-save playwright@1.56.1 && npx playwright install webkit
-      - name: Tap test on WebKit (iPad)
+        with: { node-version: 18 }
+      - run: npm i --no-save playwright@${{ matrix.pw }} && npx playwright install --with-deps webkit
+      - name: Tap test on old WebKit
         run: node .github/ipad-test.js
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: shots, path: '*.png' }
